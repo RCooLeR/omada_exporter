@@ -82,7 +82,7 @@ jobs:
         run: |
           smoke_dir="${RUNNER_TEMP}/omada-exporter-smoke/linux/amd64"
           mkdir -p "${smoke_dir}"
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -C bridge -trimpath -ldflags "-s -w -X github.com/RCooLeR/omada_exporter/cmd.version=${GITHUB_REF_NAME#v}" -o "${smoke_dir}/omada-exporter" .
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -C bridge -trimpath -ldflags "-s -w -X github.com/RCooLeR/omada_exporter/internal/cli.version=${GITHUB_REF_NAME#v}" -o "${smoke_dir}/omada-exporter" .
           docker buildx build --load --pull --platform linux/amd64 -f bridge/Dockerfile.goreleaser -t omada-exporter-smoke:${GITHUB_REF_NAME#v} "${RUNNER_TEMP}/omada-exporter-smoke"
           docker run --rm omada-exporter-smoke:${GITHUB_REF_NAME#v} --version
 

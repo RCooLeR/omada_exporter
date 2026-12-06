@@ -1,4 +1,4 @@
-package cmd
+package cli
 
 import (
 	"github.com/RCooLeR/omada_exporter/internal/config"

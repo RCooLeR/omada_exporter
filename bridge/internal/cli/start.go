@@ -1,5 +1,5 @@
-// Package cmd defines the exporter CLI, flags, and informational commands.
-package cmd
+// Package cli defines the exporter CLI, flags, and informational commands.
+package cli
 
 import (
 	"context"
