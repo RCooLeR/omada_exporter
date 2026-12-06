@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { HassEntity, HomeAssistant } from "./ha-types";
+import type { HassEntity, HomeAssistant } from "../types/ha-types";
 import { buildDashboardModel } from "./model";
 
 const controllerMac = "02:00:00:00:00:01";

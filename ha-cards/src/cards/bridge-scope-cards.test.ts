@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import type { DashboardModel, HomeAssistant, LinkRow } from "./ha-types";
+import type { DashboardModel, HomeAssistant, LinkRow } from "../types/ha-types";
 
 vi.hoisted(() => {
   vi.stubGlobal("window", {});
   vi.stubGlobal("customElements", { get: vi.fn(), define: vi.fn() });
 });
-vi.mock("./register-card", () => ({ registerCustomCard: vi.fn() }));
-import { OmadaNetworkCard } from "./omada-network-card";
+vi.mock("../ha/register-card", () => ({ registerCustomCard: vi.fn() }));
+import { OmadaNetworkCard } from "./omada-network-card/omada-network-card";
 import { OmadaLinksCard } from "./omada-links-card";
 
 interface Harness {

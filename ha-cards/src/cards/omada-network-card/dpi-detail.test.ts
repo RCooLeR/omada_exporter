@@ -2,7 +2,7 @@ import type { TemplateResult } from "lit";
 import { describe, expect, it, vi } from "vitest";
 import { dpiTrafficShare, formatDpiBytes, renderDpiDetail } from "./dpi-detail";
 import { dpiCategoryColor } from "./dpi-colors";
-import type { DpiApplicationRecord, DpiCategoryRecord, DpiSiteRecord, DpiSummary } from "./ha-types";
+import type { DpiApplicationRecord, DpiCategoryRecord, DpiSiteRecord, DpiSummary } from "../../types/ha-types";
 
 // Inspect Lit's templates without a DOM dependency. This deliberately keeps
 // static markup separate from data bindings, including untrusted API labels.

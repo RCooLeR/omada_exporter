@@ -1,14 +1,14 @@
 import type { TemplateResult } from "lit";
 import { describe, expect, it, vi } from "vitest";
-import type { DashboardModel, HomeAssistant } from "./ha-types";
-import type { ControlTarget } from "./control-model";
-import { controlTarget, poePortTargets, poePoweredTarget } from "./control-model";
+import type { DashboardModel, HomeAssistant } from "../../types/ha-types";
+import type { ControlTarget } from "../../domain/control-model";
+import { controlTarget, poePortTargets, poePoweredTarget } from "../../domain/control-model";
 
 vi.hoisted(() => {
   vi.stubGlobal("window", {});
   vi.stubGlobal("customElements", { get: vi.fn(), define: vi.fn() });
 });
-vi.mock("./register-card", () => ({ registerCustomCard: vi.fn() }));
+vi.mock("../../ha/register-card", () => ({ registerCustomCard: vi.fn() }));
 import { OmadaNetworkCard } from "./omada-network-card";
 
 interface Harness {

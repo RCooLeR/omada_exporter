@@ -1,4 +1,4 @@
-import type { DeviceQuality, DeviceRecord, HassEntity, UplinkPacketCounts } from "./ha-types";
+import type { DeviceQuality, DeviceRecord, HassEntity, UplinkPacketCounts } from "../types/ha-types";
 
 const interferenceMetric = "omada_ap_interference_percentage";
 const availableMetric = "omada_network_quality_available";

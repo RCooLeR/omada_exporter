@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { HomeAssistant } from "./ha-types";
+import type { HomeAssistant } from "../types/ha-types";
 import {
   buildDashboardModel,
   cardHassChanged,

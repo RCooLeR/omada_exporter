@@ -1,16 +1,16 @@
 import type { TemplateResult } from "lit";
 import { describe, expect, it, vi } from "vitest";
-import type { HassEntity, HomeAssistant } from "./ha-types";
+import type { HassEntity, HomeAssistant } from "../types/ha-types";
 
 vi.hoisted(() => {
   vi.stubGlobal("window", {});
   vi.stubGlobal("customElements", { get: vi.fn(), define: vi.fn() });
 });
-vi.mock("./register-card", () => ({ registerCustomCard: vi.fn() }));
+vi.mock("../ha/register-card", () => ({ registerCustomCard: vi.fn() }));
 vi.mock("lit/directives/repeat.js", () => ({
   repeat: (items: unknown[], _key: unknown, render: (item: unknown, index: number) => unknown) => items.map(render)
 }));
-import { OmadaNetworkCard } from "./omada-network-card";
+import { OmadaNetworkCard } from "./omada-network-card/omada-network-card";
 import { OmadaLinksCard } from "./omada-links-card";
 
 interface Harness {

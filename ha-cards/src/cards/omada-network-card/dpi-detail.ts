@@ -1,7 +1,7 @@
 import { css, html } from "lit";
-import { formatBytes, formatUptimeSeconds } from "./format";
+import { formatBytes, formatUptimeSeconds } from "../../domain/format";
 import { dpiCategoryColor } from "./dpi-colors";
-import type { DpiSiteRecord, DpiSummary } from "./ha-types";
+import type { DpiSiteRecord, DpiSummary } from "../../types/ha-types";
 
 export function formatDpiBytes(bytes: number | undefined): string {
   return bytes === undefined ? "Unavailable" : bytes === 0 ? "0 B" : formatBytes(bytes);

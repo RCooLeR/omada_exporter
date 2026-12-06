@@ -1,6 +1,6 @@
 import { nothing, type TemplateResult } from "lit";
 import { describe, expect, it } from "vitest";
-import type { DeviceRecord } from "./ha-types";
+import type { DeviceRecord } from "../../types/ha-types";
 import { qualityWindowLabel, renderNetworkQualityDetail } from "./network-quality-detail";
 
 function text(value: unknown): string {

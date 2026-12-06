@@ -1,5 +1,5 @@
 import { css, html, nothing } from "lit";
-import type { DeviceRecord } from "./ha-types";
+import type { DeviceRecord } from "../../types/ha-types";
 
 function number(value: number | undefined, unit = "", scale = 1): string {
   return value === undefined ? "—" : `${(value * scale).toLocaleString(undefined, { maximumFractionDigits: 2 })}${unit}`;

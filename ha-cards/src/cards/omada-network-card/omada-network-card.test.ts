@@ -1,12 +1,12 @@
 import type { TemplateResult } from "lit";
 import { describe, expect, it, vi } from "vitest";
-import type { ClientRecord, DashboardModel, DeviceRecord, HassEntity, HomeAssistant } from "./ha-types";
+import type { ClientRecord, DashboardModel, DeviceRecord, HassEntity, HomeAssistant } from "../../types/ha-types";
 
 vi.hoisted(() => {
   vi.stubGlobal("window", {});
   vi.stubGlobal("customElements", { get: vi.fn(), define: vi.fn() });
 });
-vi.mock("./register-card", () => ({ registerCustomCard: vi.fn() }));
+vi.mock("../../ha/register-card", () => ({ registerCustomCard: vi.fn() }));
 import { OmadaNetworkCard } from "./omada-network-card";
 
 type Selection = { kind: "device" | "client" | "dpi"; key: string };

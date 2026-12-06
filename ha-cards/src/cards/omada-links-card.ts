@@ -1,7 +1,7 @@
 import { css, html, LitElement, nothing } from "lit";
 import { repeat } from "lit/directives/repeat.js";
-import type { DashboardModel, HomeAssistant, LinkRow, LovelaceCardConfig } from "./ha-types";
-import { formatBytes, formatLatency, formatRateBytes, formatSpeedMbps, formatUptimeSeconds } from "./format";
+import type { DashboardModel, HomeAssistant, LinkRow, LovelaceCardConfig } from "../types/ha-types";
+import { formatBytes, formatLatency, formatRateBytes, formatSpeedMbps, formatUptimeSeconds } from "../domain/format";
 import {
   cardHassChanged,
   findWanForRow,
@@ -11,9 +11,9 @@ import {
   vpnRemoteLabel,
   vpnTotalBytes,
   vpnUptimeSeconds
-} from "./model";
-import { registerCustomCard } from "./register-card";
-import { wanDisplayStatus } from "./wan-status-model";
+} from "../domain/model";
+import { registerCustomCard } from "../ha/register-card";
+import { wanDisplayStatus } from "../domain/wan-status-model";
 
 export class OmadaLinksCard extends LitElement {
   static override properties = {

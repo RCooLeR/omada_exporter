@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { HassEntity, LinkRow } from "./ha-types";
+import type { HassEntity, LinkRow } from "../types/ha-types";
 import { buildDashboardModel, findWanForRow } from "./model";
 import { linkMetricValue, wanDisplayStatus } from "./wan-status-model";
 

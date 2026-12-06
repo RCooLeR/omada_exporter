@@ -1,5 +1,5 @@
 // Resolve WAN display status without treating missing telemetry as an outage.
-import type { LinkRow } from "./ha-types";
+import type { LinkRow } from "../types/ha-types";
 
 /** Parse a reported link metric, preserving unavailable and missing readings. */
 export function linkMetricValue(state: string): number | undefined {

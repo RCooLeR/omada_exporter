@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { HassEntity, HomeAssistant } from "./ha-types";
+import type { HassEntity, HomeAssistant } from "../types/ha-types";
 import { buildDashboardModel, cardHassChanged, findWanForRow, getDashboardModel, normalizeMacKey } from "./model";
 
 const gatewayMac = "aa:bb:cc:dd:ee:ff";

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { controlAvailable, controlTarget, findControlEntity, poePortTargets, poePoweredTarget } from "./control-model";
 import { buildDashboardModel, cardHassChanged } from "./model";
-import type { HassEntity, HomeAssistant } from "./ha-types";
+import type { HassEntity, HomeAssistant } from "../types/ha-types";
 
 function fixture(bridgeId = "") {
   const attrs = { site: "Home", site_id: "site-1", bridge_id: bridgeId };

@@ -1,4 +1,4 @@
-import type { ClientRecord, DeviceRecord, HassEntity, HomeAssistant } from "./ha-types";
+import type { ClientRecord, DeviceRecord, HassEntity, HomeAssistant } from "../types/ha-types";
 
 export type ControlAction = "reboot_device" | "reconnect_client" | "power_cycle_poe";
 interface ControlIdentity {

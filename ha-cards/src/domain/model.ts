@@ -13,7 +13,7 @@ import type {
   PortRecord,
   RadioRecord,
   SiteSummary
-} from "./ha-types";
+} from "../types/ha-types";
 import { toNumber } from "./format";
 import { attachNetworkQuality, isNetworkQualityMetric } from "./network-quality-model";
 import { isControlEntity } from "./control-model";
