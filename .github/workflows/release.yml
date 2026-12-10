@@ -47,7 +47,7 @@ jobs:
           cache-dependency-path: bridge/go.sum
 
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.13.1
           cache: npm
@@ -82,12 +82,12 @@ jobs:
         run: |
           smoke_dir="${RUNNER_TEMP}/omada-exporter-smoke/linux/amd64"
           mkdir -p "${smoke_dir}"
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -C bridge -trimpath -ldflags "-s -w -X github.com/RCooLeR/omada_exporter/cmd.version=${GITHUB_REF_NAME#v}" -o "${smoke_dir}/omada-exporter" .
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -C bridge -trimpath -ldflags "-s -w -X github.com/RCooLeR/omada_exporter/internal/cli.version=${GITHUB_REF_NAME#v}" -o "${smoke_dir}/omada-exporter" .
           docker buildx build --load --pull --platform linux/amd64 -f bridge/Dockerfile.goreleaser -t omada-exporter-smoke:${GITHUB_REF_NAME#v} "${RUNNER_TEMP}/omada-exporter-smoke"
           docker run --rm omada-exporter-smoke:${GITHUB_REF_NAME#v} --version
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: v3.1.4
 
