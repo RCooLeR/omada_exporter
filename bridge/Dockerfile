@@ -20,7 +20,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath \
-      -ldflags="-s -w -X github.com/RCooLeR/omada_exporter/cmd.version=${VERSION}" \
+      -ldflags="-s -w -X github.com/RCooLeR/omada_exporter/internal/cli.version=${VERSION}" \
       -o /out/omada-exporter .
 
 FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
