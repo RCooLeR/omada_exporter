@@ -70,14 +70,14 @@ func importBoundaryViolation(sourcePackage, imported string) string {
 	if (withinPackage(sourcePackage, "internal/collectors") || withinPackage(sourcePackage, "internal/hamqtt")) && withinPackage(dependency, "internal/omada/session") {
 		return "metric and MQTT consumers must not depend on controller session internals"
 	}
-	if withinPackage(sourcePackage, "cmd") && strings.HasPrefix(dependency, "internal/") && dependency != "internal/app" && dependency != "internal/config" {
+	if withinPackage(sourcePackage, "internal/cli") && strings.HasPrefix(dependency, "internal/") && dependency != "internal/app" && dependency != "internal/config" {
 		return "CLI may depend only on internal/app and internal/config"
 	}
 	if withinPackage(sourcePackage, "internal/omada/session") {
 		if dependency == "internal/omada" {
 			return "session layer must not depend on its parent facade"
 		}
-		for _, consumer := range []string{"internal/app", "internal/collectors", "internal/hamqtt", "internal/debugdump", "cmd"} {
+		for _, consumer := range []string{"internal/app", "internal/collectors", "internal/hamqtt", "internal/debugdump", "internal/cli"} {
 			if withinPackage(dependency, consumer) {
 				return "session layer must not depend on its consumers"
 			}
@@ -101,9 +101,9 @@ func TestImportBoundaryRules(t *testing.T) {
 		{"retired OpenAPI", "internal/debugdump", "internal/openapi", true},
 		{"collector session", "internal/collectors", "internal/omada/session", true},
 		{"MQTT session", "internal/hamqtt", "internal/omada/session", true},
-		{"CLI runtime internals", "cmd", "internal/collectors", true},
-		{"CLI runtime entry", "cmd", "internal/app", false},
-		{"CLI configuration", "cmd", "internal/config", false},
+		{"CLI runtime internals", "internal/cli", "internal/collectors", true},
+		{"CLI runtime entry", "internal/cli", "internal/app", false},
+		{"CLI configuration", "internal/cli", "internal/config", false},
 		{"session facade", "internal/omada/session", "internal/omada", true},
 		{"session consumer", "internal/omada/session", "internal/hamqtt", true},
 		{"session configuration", "internal/omada/session", "internal/config", false},

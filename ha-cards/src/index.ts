@@ -1,2 +1,2 @@
-import "./omada-network-card";
-import "./omada-links-card";
+import "./cards/omada-network-card/omada-network-card";
+import "./cards/omada-links-card";
