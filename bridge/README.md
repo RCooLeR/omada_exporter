@@ -27,7 +27,7 @@ The released container image and binary keep the existing `omada_exporter` / `om
 
 ### Code organization
 
-- `cmd`: CLI commands, flags, environment bindings and validation. The release linker still sets `cmd.version`.
+- `main.go` calls `internal/cli`: CLI commands, flags, environment bindings and validation. The release linker sets `internal/cli.version`.
 - `internal/app`: startup, HTTP endpoints, collector registration, health instrumentation and MQTT lifecycle.
 - `internal/omada`: controller operations grouped by feature (devices, ports, clients, VPN, DPI, quality and guarded controls). Collectors call this client without selecting a protocol.
 - `internal/omada/session`: shared authentication, HTTP transport, response validation and request cache. Telemetry retries and pinned, non-replayed control sessions stay here.
