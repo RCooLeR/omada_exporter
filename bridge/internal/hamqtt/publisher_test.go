@@ -889,6 +889,8 @@ func (c *recordingMQTTClient) Unsubscribe(...string) mqtt.Token { return complet
 
 func (c *recordingMQTTClient) AddRoute(string, mqtt.MessageHandler) {}
 
+func (c *recordingMQTTClient) DeleteRoute(string) {}
+
 func (c *recordingMQTTClient) OptionsReader() mqtt.ClientOptionsReader {
 	return mqtt.ClientOptionsReader{}
 }
